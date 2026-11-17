@@ -29,6 +29,13 @@ def is_palindrom(vstring):
 
     return FLAG
 
+def is_pallindrom(vstring):
+    vstring = "".join(filter(str.isalnum, vstring))
+    vstring = vstring.lower()
+    if vstring == vstring[::-1]:
+        return True
+    return False
+
 
 def sum_number(number):
     total = 0
