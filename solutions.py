@@ -171,6 +171,21 @@ def nearest_small(dlist):
             smaller_list.append(-1)
     return smaller_list
 
+def logest_common_prefix(strs: list[str]) -> str:
+    prefix = ""
+    if strs == []:
+        return prefix
+
+    strs.sort()
+    prefix = strs[0]
+    for word in strs[1:]:
+        for i, ch in enumerate(word):
+            if i < len(prefix) and ch == prefix[i]:
+                continue
+            else:
+                prefix = prefix[:i]
+                break
+    return prefix
     
 
 
