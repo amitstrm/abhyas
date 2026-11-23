@@ -125,18 +125,6 @@ def continuous_string_count(vstring):
     return " ".join(string_with_count)
 
 
-def get_prefix_word(words):
-    prefix = words[0]
-    for word in words[1:]:
-        for index, ch in enumerate(word):
-            if index < len(prefix) and ch == prefix[index]:
-                continue
-            else:
-                prefix = prefix[:index]
-                break
-
-    return prefix
-
 def second_max_with_index(numbers):
 
     if len(numbers) < 2:
