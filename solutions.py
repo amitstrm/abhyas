@@ -174,7 +174,14 @@ def logest_common_prefix(strs: list[str]) -> str:
                 prefix = prefix[:i]
                 break
     return prefix
-    
+
+def reverse_list_in_place(js):
+    lft_index, rgt_index = 0, len(js) - 1
+    while lft_index < rgt_index:
+        js[lft_index], js[rgt_index] = js[rgt_index], js[lft_index]
+        lft_index += 1
+        rgt_index -= 1
+
 
 
 if __name__ == "__main__":
