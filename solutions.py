@@ -1,34 +1,3 @@
-# module will contain some simple/linear approach for solutions
-# what i can think and implement
-
-VSTRING = "radhakrisshnnaaa"
-NUMBER  = 12345
-PERFECT_NUMBER = 28
-WORDS = ['patel', 'patelamit', 'patelsunil', 'pateamit']
-NUMBERS = [12, 14, 98, 87, 109, 97, 98, 98, 97, 109]
-
-def is_palindrom(vstring):
-    # use two pointers to iterate
-    # one forward pointer and one backward pointer
-    # they should not cross each other
-
-    FLAG = True
-
-    if len(vstring) < 2:
-        return FLAG
-
-    forward_pointer = 0
-    backward_pointer = len(vstring) - 1
-
-    while FLAG and forward_pointer < backward_pointer:
-        if vstring[forward_pointer] == vstring[backward_pointer]:
-            forward_pointer += 1
-            backward_pointer -= 1
-        else:
-            FLAG = False
-
-    return FLAG
-
 def is_pallindrom(vstring):
     vstring = "".join(filter(str.isalnum, vstring))
     vstring = vstring.lower()
@@ -45,8 +14,8 @@ def sum_number(number):
         total = total + digit
 
         number //= 10
-
     return total
+
 
 def reverse_number(number):
     rnumber = 0
@@ -56,8 +25,8 @@ def reverse_number(number):
         rnumber = rnumber * 10 + digit
 
         number //= 10
-
     return rnumber
+
 
 def get_factors(number):
     factors = [1]
@@ -100,31 +69,6 @@ def rfactorial(n):
     return n * rfactorial(n - 1)
 
 
-def continuous_string_count(vstring):
-    string_with_count = []
-
-    if len(vstring) == 0:
-        return " ".join(string_with_count)
-
-    count = 1
-    prvchar = vstring[0]
-    for ch in vstring[1:]:
-        if ch == prvchar:
-            count += 1
-        else:
-            string_with_count.append(prvchar)
-            string_with_count.append(str(count))
-
-            count = 1
-            prvchar = ch
-
-    string_with_count.append(prvchar)
-    string_with_count.append(str(count))
-
-
-    return " ".join(string_with_count)
-
-
 def second_max_with_index(numbers):
 
     if len(numbers) < 2:
@@ -145,6 +89,7 @@ def second_max_with_index(numbers):
             second_highest_index = index
 
     return second_highest_index, second_highest
+
 
 def nearest_small(dlist):
     smaller_list = []
@@ -182,8 +127,16 @@ def reverse_list_in_place(js):
         lft_index += 1
         rgt_index -= 1
 
+def add_one_to_list(digits: list[int]) -> list[int]:
+    carry = 1
+    for i in range(len(digits) - 1, -1, -1):
+        s = digits[i] + carry
+        digits[i] = s % 10
+        carry = s // 10
+    
+    if carry:
+        digits = [1] + digits
 
+    return digits
 
-if __name__ == "__main__":
-    print(second_max_with_index(NUMBERS))
 
